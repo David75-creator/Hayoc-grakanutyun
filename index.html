@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Հայոց կենսակերպը ողբը չէ</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f8ff;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            width: 50%;
+            margin: auto;
+            padding: 20px;
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            text-align: center;
+        }
+        .question {
+            margin: 20px 0;
+            font-size: 1.2em;
+        }
+        .feedback {
+            font-size: 1.2em;
+            font-weight: bold;
+        }
+        .score {
+            margin-top: 20px;
+            font-size: 1.5em;
+            text-align: center;
+        }
+        .timer {
+            font-size: 1.5em;
+            color: #ff4500;
+            text-align: center;
+        }
+        .options {
+            list-style-type: none;
+            padding: 0;
+        }
+        .options li {
+            margin: 10px 0;
+        }
+        button {
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Հայոց կենսակերպը ողբը չէ</h1>
+
+    <div class="timer" id="timer">Ժամանակը ՝ 120 վայրկյան</div>
+
+    <div class="question" id="question"></div>
+
+    <ul class="options" id="options"></ul>
+
+    <button onclick="checkAnswer()">Պատասխանել</button>
+
+    <div class="feedback" id="feedback"></div>
+
+    <div class="score" id="score"></div>
+</div>
+
+<script>
+    const questions = [
+    {
+        question: "Ինչո՞վ է պայմանավորված Խորենացու «Հայոց պատմության» գլխավոր նպատակն ու նշանակությունը։",
+        options: [
+            "Հայոց պատմությունը ներկայացնել հռոմեական աղբյուրների հիման վրա",
+            "Հայ ինքնությունը պահպանել և փոխանցել սերունդներին",
+            "Հայերի գերազանցությունը ապացուցել հարևան ժողովուրդներից",
+            "Աստվածաշունչը պատմաբար վերլուծել"
+        ],
+        correctAnswer: "Հայ ինքնությունը պահպանել և փոխանցել սերունդներին"
+    },
+    {
+        question: "Ինչպիսի՞ զգացական տոնով է գրված Խորենացու «Ողբը»։",
+        options: [
+            "Հերոսական",
+            "Ծաղրական",
+            "Խորը տխրության և հայրենասիրական ցավի",
+            "Անտարբեր և սառնափայլ"
+        ],
+        correctAnswer: "Խորը տխրության և հայրենասիրական ցավի"
+    },
+    {
+        question: "«Ողբում» Խորենացին առավելապես ինչի՞ համար է ցավում։",
+        options: [
+            "Քաղաքական իշխանության կորստի",
+            "Բնական աղետների",
+            "Ազգային միասնության ու արժանապատվության անկման",
+            "Հռոմեական ճնշման"
+        ],
+        correctAnswer: "Ազգային միասնության ու արժանապատվության անկման"
+    },
+    {
+        question: "Ո՞ր իրադարձությամբ է ավարտվում Խորենացու պատմագրական շարադրանքը։",
+        options: [
+            "Արտաշեսյան թագավորության անկումով",
+            "Տիգրան Մեծի փառահեղ ժամանակներով",
+            "Արշակունիների իշխանության վախճանով",
+            "Բագրատունիների թագավորության սկիզբով"
+        ],
+        correctAnswer: "Արշակունիների իշխանության վախճանով"
+    },
+    {
+        question: "«Ով հայոց երկիր, դու մի ժամանակ…» տողերը ինչի՞ մասին են խոսում։",
+        options: [
+            "Անցյալի փառքի և ներկայի անկման հակադրության",
+            "Ապագայի անսասան հույսի",
+            "Քրիստոնեական ուսմունքի",
+            "Թշնամու հանդեպ ատելության"
+        ],
+        correctAnswer: "Անցյալի փառքի և ներկայի անկման հակադրության"
+    },
+    {
+        question: "Ո՞ր գաղափարն է «Սասնա ծռեր» էպոսի առանցքում։",
+        options: [
+            "Աստվածային դատաստան",
+            "Ազատության և արդար պայքարի գաղափարը",
+            "Վրեժի իրավունքը",
+            "Հերոսների անմահությունը"
+        ],
+        correctAnswer: "Ազատության և արդար պայքարի գաղափարը"
+    },
+    {
+        question: "Ո՞վ էր Սանասարի և Բաղդասարի մայրը։",
+        options: [
+            "Մհերի կինը",
+            "Ծովահենուհի",
+            "Խաբված օրիորդ",
+            "Անիրավացիորեն ջրով քշված օրիորդ"
+        ],
+        correctAnswer: "Անիրավացիորեն ջրով քշված օրիորդ"
+    },
+    {
+        question: "Ինչո՞վ է Սասունցի Դավիթը տարբերվում մյուս հերոսներից։",
+        options: [
+            "Բացառիկ ֆիզիկական ուժով",
+            "Ժողովրդական լեզվով խոսելու ունակությամբ",
+            "Արդարության համար կռվելու սկզբունքով",
+            "Գերբնական ծնունդով"
+        ],
+        correctAnswer: "Արդարության համար կռվելու սկզբունքով"
+    },
+    {
+        question: "Ի՞նչ է խորհրդանշում Մհերի քարայրում փակվելը։",
+        options: [
+            "Պարտություն",
+            "Վերածննդի սպասում և անավարտ պայքար",
+            "Հերոսի մահ",
+            "Աստվածային պատիժ"
+        ],
+        correctAnswer: "Վերածննդի սպասում և անավարտ պայքար"
+    },
+    {
+        question: "Ո՞ր դրվագում է առավել շեշտվում ժողովրդի ուժի և հավատքի գաղափարը։",
+        options: [
+            "Սանասարի ծով ելնելը",
+            "Դավթի կռիվը Մսրա Մելիքի դեմ",
+            "Արտավազդի պատմությունը",
+            "Մհերի փակվելը"
+        ],
+        correctAnswer: "Դավթի կռիվը Մսրա Մելիքի դեմ"
+    }
+];
+
+
+    let currentQuestionIndex = 0;
+    let score = 0;
+    let timeLeft = 120; // Timer set to 120 seconds
+    let timerInterval;
+
+    function loadQuestion() {
+        if (currentQuestionIndex < questions.length) {
+            const question = questions[currentQuestionIndex];
+            document.getElementById("question").innerText = question.question;
+
+            const optionsList = document.getElementById("options");
+            optionsList.innerHTML = ''; // Clear previous options
+
+            question.options.forEach(option => {
+                const listItem = document.createElement("li");
+                listItem.innerHTML = `<label><input type="radio" name="option" value="${option}"> ${option}</label>`;
+                optionsList.appendChild(listItem);
+            });
+
+            document.getElementById("feedback").innerText = '';
+        } else {
+            endGame();
+        }
+    }
+
+    function checkAnswer() {
+        const selectedOption = document.querySelector('input[name="option"]:checked');
+        if (selectedOption) {
+            const userAnswer = selectedOption.value;
+            const correctAnswer = questions[currentQuestionIndex].correctAnswer;
+            const feedback = document.getElementById("feedback");
+
+            if (userAnswer === correctAnswer) {
+                feedback.innerText = "Ճիշտ է!";
+                feedback.style.color = 'green';
+                score++;
+            } else {
+                feedback.innerText = `Սխալ է! Ճիշտ պատասխան: ${correctAnswer}`;
+                feedback.style.color = 'red';
+            }
+
+            currentQuestionIndex++;
+            setTimeout(loadQuestion, 2000);
+        } else {
+            alert("Выберите ответ!");
+        }
+    }
+
+    function startTimer() {
+        timerInterval = setInterval(() => {
+            if (timeLeft > 0) {
+                timeLeft--;
+                document.getElementById("timer").innerText = `Ժամանակ: ${timeLeft} վայրկյան`;
+            } else {
+                endGame();
+            }
+        }, 1000);
+    }
+
+    function endGame() {
+        clearInterval(timerInterval);
+        document.getElementById("question").innerText = "Խաղը ավարտված է!";
+        document.getElementById("score").innerText = `Ձեր հաշիվը: ${score} ից ${questions.length}`;
+        document.getElementById("options").style.display = 'none';
+        document.querySelector("button").style.display = 'none';
+        document.getElementById("timer").style.display = 'none';
+    }
+
+    // Start the game
+    loadQuestion();
+    startTimer();
+</script>
+
+</body>
+</html>
